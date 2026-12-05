@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>InovaTech Cursos | Sistema de Gestão Educacional</title>
+  <link rel="icon" type="image/png" href="{{ url_for('static', filename='images/inovatech-favicon.png') }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="{{ url_for('static', filename='style.css') }}" rel="stylesheet">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#painel" data-view="dashboard-pane" aria-label="InovaTech Cursos"><img src="{{ url_for('static', filename='images/inovatech-logo.png') }}" alt="InovaTech Cursos Profissionalizantes"></a>
+      <button class="mobile-menu" id="mobile-menu" aria-label="Abrir menu" aria-expanded="false">☰</button>
+      <nav class="top-nav" id="top-nav" aria-label="Navegação principal">
+        <button class="top-link active" data-view="dashboard-pane">Painel</button>
+        <button class="top-link" data-view="matriculas-pane">Nova Matrícula</button>
+        <button class="top-link" data-view="alunos-pane">Alunos</button>
+        <button class="top-link" data-view="cursos-pane">Cursos</button>
+        <button class="top-link" data-view="certificados-pane">Certificados</button>
+      </nav>
+      <button class="btn btn-primary top-cta" data-view="matriculas-pane"><span aria-hidden="true">＋</span> Nova Matrícula</button>
+    </div>
+  </header>
+  <div class="sidebar-scrim" id="sidebar-scrim"></div>
+  <main class="page-content">
+        <h1 class="visually-hidden" id="page-title">Painel Geral</h1>
+        <div id="alertas" aria-live="polite"></div>
+
+        <section class="page-section active" id="dashboard-pane">
+          <section class="welcome-banner"><div class="welcome-copy"><img class="welcome-logo" src="{{ url_for('static', filename='images/inovatech-logo.png') }}" alt="InovaTech Cursos Profissionalizantes"><span class="welcome-kicker">INOVATECH EDUCAÇÃO PROFISSIONAL</span><h2>Aprender muda caminhos.</h2><p>Seu próximo passo profissional começa com uma nova habilidade.</p><div class="welcome-actions"><button class="btn btn-primary welcome-button" data-view="matriculas-pane">＋ Nova matrícula</button><button class="btn btn-light welcome-secondary" data-view="cursos-pane">Explorar cursos <span aria-hidden="true">→</span></button></div></div><div class="welcome-visual"><img class="hero-illustration" src="{{ url_for('static', filename='images/courses/computer-basics.jpeg') }}" alt="Tecnologia e informática aplicadas à formação profissional"><div class="welcome-stats"><div class="welcome-stat"><span class="welcome-stat-icon">♙</span><span><small>Alunos cadastrados</small><strong id="hero-alunos">0</strong></span></div><div class="welcome-stat"><span class="welcome-stat-icon welcome-stat-icon-alt">▤</span><span><small>Cursos disponíveis</small><strong id="hero-cursos">0</strong></span></div></div><div class="welcome-spark" aria-hidden="true">↗</div></div></section>
+          <div class="page-heading"><div><h2>Visão geral</h2><p>Acompanhe os principais indicadores acadêmicos.</p></div><button class="btn btn-primary" data-view="matriculas-pane">＋ Nova matrícula</button></div>
+          <div class="dashboard-kpis">
+            <article class="metric-card"><span class="metric-icon blue">♙</span><span class="metric-label">Alunos cadastrados</span><strong id="dashboard-alunos">0</strong><small id="dashboard-alunos-note">Total de registros</small></article>
+            <article class="metric-card"><span class="metric-icon green">▤</span><span class="metric-label">Cursos e vagas</span><strong id="dashboard-cursos">0</strong><small id="dashboard-vagas">0 vagas ofertadas</small></article>
+            <article class="metric-card"><span class="metric-icon amber">R$</span><span class="metric-label">Receita ativa</span><strong id="dashboard-receita">R$ 0,00</strong><small>Contratos em andamento</small></article>
+            <article class="metric-card"><span class="metric-icon violet">↗</span><span class="metric-label">Ticket médio</span><strong id="dashboard-ticket">R$ 0,00</strong><small id="dashboard-media-idade">Média de idade: —</small></article>
+            <article class="metric-card"><span class="metric-icon blue">✓</span><span class="metric-label">Matrículas ativas</span><strong id="dashboard-ativas">0</strong><small id="dashboard-concluidas">0 concluídas</small></article>
+          </div>
+          <div class="dashboard-charts">
+            <article class="card app-card dashboard-chart-card dashboard-chart-wide"><div class="card-header"><div><h3>Alunos por curso</h3><p>Vínculos no catálogo, com matrículas ativas destacadas</p></div></div><div class="card-body"><div id="chart-cursos" class="horizontal-chart" aria-label="Gráfico de alunos por curso"></div></div></article>
+            <article class="card app-card dashboard-chart-card"><div class="card-header"><div><h3>Perfil dos alunos</h3><p>Distribuição de gênero e estado civil</p></div></div><div class="card-body"><div id="chart-demografia" class="donut-grid"></div></div></article>
+            <article class="card app-card dashboard-chart-card"><div class="card-header"><div><h3>Faixa etária</h3><p>Idades calculadas a partir da data de nascimento</p></div></div><div class="card-body"><div id="chart-idades" class="age-chart"></div></div></article>
+            <article class="card app-card dashboard-chart-card"><div class="card-header"><div><h3>Alunos por turno</h3><p>Distribuição entre manhã, tarde e noite</p></div></div><div class="card-body"><div id="chart-turnos" class="dashboard-donut"></div></div></article>
+            <article class="card app-card dashboard-chart-card"><div class="card-header"><div><h3>Status das matrículas</h3><p>Alunos cursando, concluídos, desistentes e cancelados</p></div></div><div class="card-body"><div id="chart-status" class="dashboard-donut"></div></div></article>
+            <article class="card app-card dashboard-chart-card dashboard-chart-wide"><div class="card-header"><div><h3>Receita por curso</h3><p>Valores contratados em matrículas ativas</p></div></div><div class="card-body"><div id="chart-receita" class="horizontal-chart revenue-chart"></div></div></article>
+          </div>
+          <div class="dashboard-lower">
+            <article class="card app-card"><div class="card-header"><div><h3>Últimas matrículas</h3><p>Registros mais recentes por data</p></div><button class="btn btn-quiet" data-view="matriculas-pane">Ver matrículas →</button></div>
+              <div class="table-responsive"><table class="table app-table dashboard-recent-table"><thead><tr><th>Nº matrícula</th><th>Aluno</th><th>Curso</th><th>Valor</th><th></th></tr></thead><tbody id="dashboard-enrollments"></tbody></table></div>
+            </article>
+            <article class="card app-card quick-links-card"><div class="card-header"><div><h3>Atalhos rápidos</h3><p>Acesse as tarefas frequentes</p></div></div><div class="card-body quick-links"><button class="btn btn-primary" data-view="matriculas-pane">＋ Nova matrícula</button><button class="btn btn-quiet" data-view="cursos-pane">▤ Gerenciar cursos</button><button class="btn btn-quiet" data-view="alunos-pane">♙ Consultar alunos</button></div></article>
+          </div>
+        </section>
+
+        <section class="page-section" id="matriculas-pane">
+          <div class="page-heading"><div><h2>Nova matrícula</h2><p>Selecione o aluno e o curso para registrar uma matrícula.</p></div></div>
+          <form id="matricula-form"><input type="hidden" name="id">
+            <div class="row g-3">
+              <div class="col-12"><article class="card app-card form-block"><div class="card-header"><div class="block-title"><span class="step-number">01</span><div><h3>Dados da matrícula e curso</h3><p>Vínculo acadêmico, carga horária e valor contratado</p></div></div></div><div class="card-body"><div class="row g-3 align-items-end">
+                <div class="col-md-5"><label class="form-label" for="matricula-aluno">Aluno</label><select class="form-select" id="matricula-aluno" name="aluno_id" required></select></div>
+                <div class="col-md-5"><label class="form-label" for="matricula-curso">Curso</label><select class="form-select" id="matricula-curso" name="curso_id" required></select></div>
+                <div class="col-md-2"><label class="form-label">Nº matrícula</label><div class="student-number-badge" id="matricula-numero-destaque">Selecione aluno</div></div>
+                <div class="col-md-4"><label class="form-label" for="matricula-data">Data da matrícula</label><input class="form-control" id="matricula-data" name="data_matricula" type="date" required></div>
+                <div class="col-md-4"><label class="form-label" for="matricula-turno">Turno / Horário</label><select class="form-select" id="matricula-turno" name="turno" required><option value="">Selecione um curso primeiro</option></select></div>
+                <div class="col-md-4"><label class="form-label" for="matricula-status">Status da matrícula</label><select class="form-select" id="matricula-status" name="status" required><option value="ativa">Ativo (Cursando)</option><option value="concluída">Concluído</option><option value="desistente">Desistente</option><option value="cancelada">Cancelado</option></select></div>
+                <div class="col-md-8"><div class="course-summary" id="matricula-curso-resumo" aria-live="polite">Selecione um curso para ver carga horária, valor e turnos disponíveis.</div></div>
+              </div></div></article></div>
+              <div class="col-lg-6"><article class="card app-card info-block"><div class="card-header"><div class="block-title"><span class="step-number">02</span><div><h3>Dados pessoais e documentos</h3><p>Informações do cadastro do aluno selecionado</p></div></div></div><div class="card-body"><dl class="detail-grid"><div><dt>Nome completo</dt><dd id="matricula-info-nome">Selecione um aluno</dd></div><div><dt>CPF</dt><dd id="matricula-info-cpf">—</dd></div><div><dt>Data de nascimento</dt><dd id="matricula-info-nascimento">—</dd></div><div><dt>Idade</dt><dd id="matricula-info-idade">—</dd></div></dl></div></article></div>
+              <div class="col-lg-6"><article class="card app-card info-block"><div class="card-header"><div class="block-title"><span class="step-number">03</span><div><h3>Filiação e naturalidade</h3><p>Dados informados no perfil do aluno</p></div></div></div><div class="card-body"><dl class="detail-grid"><div><dt>Nome completo da mãe</dt><dd id="matricula-info-mae">—</dd></div><div><dt>Nome completo do pai</dt><dd id="matricula-info-pai">—</dd></div><div><dt>Cidade de nascimento</dt><dd id="matricula-info-cidade">—</dd></div><div><dt>Estado / País</dt><dd id="matricula-info-local">—</dd></div></dl></div></article></div>
+              <div class="col-12"><div class="form-actions"><button class="btn btn-primary" type="submit">Salvar matrícula</button><button class="btn btn-outline-secondary d-none" type="button" data-cancel="matricula-form">Cancelar edição</button></div></div>
+            </div>
+          </form>
+          <article class="card app-card mt-4"><div class="card-header"><div><h3>Matrículas cadastradas</h3><p>Valores e turnos registrados na contratação</p></div><span class="count-pill" id="matriculas-count">0</span></div><div class="table-responsive"><table class="table app-table"><thead><tr><th>Aluno</th><th>Curso</th><th>Turno / Horário</th><th>Valor contratado</th><th>Data</th><th>Status</th><th></th></tr></thead><tbody id="matriculas-table"></tbody></table></div><div class="table-pagination" id="matriculas-pagination"></div></article>
+        </section>
+
+        <section class="page-section" id="alunos-pane">
+          <div class="page-heading"><div><h2>Alunos matriculados</h2><p>Gerencie cadastros e consulte os perfis acadêmicos.</p></div><span class="count-pill"><span id="alunos-count">0</span> alunos</span></div>
+          <div class="row g-4"><div class="col-xl-5"><article class="card app-card"><div class="card-header"><div><h3 id="aluno-form-title">Novo aluno</h3><p>Dados pessoais, documentos e naturalidade</p></div></div><div class="card-body">
+            <form id="aluno-form"><input type="hidden" name="id">
+              <div class="form-subsection"><div class="section-kicker">IDENTIFICAÇÃO</div><label class="form-label" for="aluno-numero-matricula">Número de matrícula</label><input class="form-control mb-1" id="aluno-numero-matricula" name="numero_matricula" readonly aria-describedby="numero-matricula-ajuda"><div id="numero-matricula-ajuda" class="form-text mb-3">Gerado automaticamente pelo sistema.</div>
+                <label class="form-label" for="aluno-nome">Nome completo</label><input class="form-control mb-3" id="aluno-nome" name="nome" maxlength="200" placeholder="Digite o nome completo sem abreviações, igual ao documento oficial" required>
+                <label class="form-label" for="aluno-email">E-mail</label><input class="form-control mb-3" id="aluno-email" name="email" type="email" maxlength="254" required>
+                <label class="form-label" for="aluno-cpf">CPF</label><input class="form-control" id="aluno-cpf" name="cpf" inputmode="numeric" autocomplete="off" maxlength="14" placeholder="000.000.000-00" aria-describedby="cpf-erro" required><div class="invalid-feedback mb-3" id="cpf-erro">CPF inválido. Informe os 11 dígitos de um CPF válido.</div>
+                <div class="row"><div class="col-sm-7"><label class="form-label" for="aluno-nascimento">Data de nascimento</label><input class="form-control" id="aluno-nascimento" name="data_nascimento" type="date" aria-describedby="nascimento-erro" required><div class="invalid-feedback mb-3" id="nascimento-erro">O aluno deve ter 16 anos completos ou mais para realizar o cadastro.</div></div><div class="col-sm-5"><label class="form-label" for="aluno-idade">Idade</label><input class="form-control mb-3" id="aluno-idade" readonly placeholder="Automática"></div></div>
+              </div>
+              <div class="form-subsection"><div class="section-kicker">FILIAÇÃO E NATURALIDADE</div><label class="form-label" for="aluno-mae">Nome completo da mãe</label><input class="form-control mb-3" id="aluno-mae" name="nome_mae" maxlength="200" placeholder="Preencha conforme consta no RG" required>
+                <label class="form-label" for="aluno-pai">Nome completo do pai <span class="text-secondary fw-normal">(opcional)</span></label><input class="form-control mb-3" id="aluno-pai" name="nome_pai" maxlength="200" placeholder="Preencha conforme consta no RG">
+                <label class="form-label" for="aluno-cidade">Cidade de nascimento</label><input class="form-control mb-3" id="aluno-cidade" name="cidade_nascimento" maxlength="200" required>
+                <div class="row"><div class="col-sm-4"><label class="form-label" for="aluno-estado">Estado (UF)</label><input class="form-control mb-3 text-uppercase" id="aluno-estado" name="estado_nascimento" maxlength="2" required></div><div class="col-sm-8"><label class="form-label" for="aluno-nacionalidade">País de nascimento (Nacionalidade)</label><input class="form-control mb-3" id="aluno-nacionalidade" name="nacionalidade" maxlength="100" value="Brasil" required></div></div>
+                <label class="form-label" for="aluno-estado-civil">Estado civil</label><select class="form-select mb-3" id="aluno-estado-civil" name="estado_civil" required><option value="">Selecione</option><option>Solteiro(a)</option><option>Casado(a)</option><option>Divorciado(a)</option><option>Viúvo(a)</option></select>
+                <label class="form-label" for="aluno-genero">Gênero</label><select class="form-select mb-3" id="aluno-genero" name="genero" required><option value="">Selecione</option><option>Feminino</option><option>Masculino</option><option>Outro</option><option>Prefiro não informar</option></select>
+                <label class="form-label" for="aluno-status-matricula">Status da matrícula</label><select class="form-select" id="aluno-status-matricula" name="status_matricula" required><option value="ativo" selected>Ativo (Cursando)</option><option value="concluido">Concluído</option><option value="desistente">Desistente</option><option value="cancelado">Cancelado</option></select>
+              </div>
+              <div class="form-actions"><button class="btn btn-primary" type="submit">Salvar aluno</button><button class="btn btn-outline-secondary d-none" type="button" data-cancel="aluno-form">Cancelar edição</button></div>
+            </form>
+          </div></article></div>
+          <div class="col-xl-7"><article class="card app-card"><div class="card-header aluno-list-header"><div><h3>Alunos cadastrados</h3><p>Consulte detalhes, edite ou atualize registros</p></div><div class="alunos-list-filters"><input class="form-control alunos-busca" id="alunos-busca" type="search" placeholder="Buscar nome, matrícula, e-mail ou CPF" aria-label="Buscar aluno"><select class="form-select" id="alunos-filtro-turno" aria-label="Filtrar por turno"><option value="">Todos os turnos</option><option value="manha">Manhã</option><option value="tarde">Tarde</option><option value="noite">Noite</option></select><select class="form-select" id="alunos-filtro-status" aria-label="Filtrar por status"><option value="">Todos os status</option><option value="ativo">Ativo (Cursando)</option><option value="concluido">Concluído</option><option value="desistente">Desistente</option><option value="cancelado">Cancelado</option></select></div></div><div class="table-responsive"><table class="table app-table"><thead><tr><th>Nº matrícula</th><th>Nome</th><th>E-mail</th><th>CPF</th><th>Status</th><th>Turno</th><th></th></tr></thead><tbody id="alunos-table"></tbody></table></div><div class="table-pagination" id="alunos-pagination"></div></article></div></div>
+        </section>
+
+        <section class="page-section" id="cursos-pane">
+          <div class="page-heading"><div><h2>Catálogo de cursos</h2><p>Formações profissionalizantes disponíveis para matrícula.</p></div><span class="count-pill"><span id="cursos-count">0</span> cursos</span></div>
+          <div class="row g-4"><div class="col-lg-4"><article class="card app-card"><div class="card-header"><div><h3 id="curso-form-title">Novo curso</h3><p>Cadastre a carga horária e o valor</p></div></div><div class="card-body"><form id="curso-form"><input type="hidden" name="id"><label class="form-label" for="curso-titulo">Nome do curso</label><input class="form-control mb-3" id="curso-titulo" name="titulo" maxlength="200" required>
+            <label class="form-label" for="curso-carga">Carga horária (horas)</label><input class="form-control mb-3" id="curso-carga" name="carga_horaria" type="number" min="1" step="1" required>
+            <label class="form-label" for="curso-valor">Valor do curso (R$)</label><input class="form-control mb-3" id="curso-valor" name="valor" type="number" min="0.01" step="0.01" placeholder="0,00" required>
+            <label class="form-label" for="curso-turnos">Turnos disponíveis</label><select class="form-select mb-1" id="curso-turnos" name="turnos" multiple size="3" required><option value="manha" selected>Manhã (08:00 às 11:30)</option><option value="tarde" selected>Tarde (13:30 às 17:00)</option><option value="noite" selected>Noite (19:00 às 22:00)</option></select><div class="form-text mb-3">Use Ctrl para selecionar mais de um turno.</div>
+            <label class="form-label" for="curso-vagas-turno">Vagas por turno</label><input class="form-control mb-3" id="curso-vagas-turno" name="vagas_por_turno" type="number" min="1" step="1" value="40" required>
+            <label class="form-label" for="curso-vagas">Vagas totais nos turnos</label><input class="form-control mb-3" id="curso-vagas" name="vagas" type="number" readonly value="120">
+            <div class="form-actions"><button class="btn btn-primary" type="submit">Salvar curso</button><button class="btn btn-outline-secondary d-none" type="button" data-cancel="curso-form">Cancelar edição</button></div></form></div></article></div>
+            <div class="col-lg-8"><div class="course-grid" id="cursos-table" aria-label="Cursos disponíveis"></div></div></div>
+        </section>
+
+        <section class="page-section" id="certificados-pane">
+          <div class="page-heading"><div><h2>Certificados</h2><p>Emita certificados para matrículas com status concluído.</p></div><span class="count-pill"><span id="certificados-count">0</span> disponíveis</span></div>
+          <article class="card app-card"><div class="card-header"><div><h3>Matrículas concluídas</h3><p>O certificado inclui curso, carga horária e turno.</p></div></div><div class="table-responsive"><table class="table app-table"><thead><tr><th>Aluno</th><th>Curso</th><th>Carga horária</th><th>Turno</th><th>Valor contratado</th><th></th></tr></thead><tbody id="certificados-table"></tbody></table></div></article>
+        </section>
+        <p class="small text-secondary mt-4 mb-2">Os registros são armazenados localmente nos arquivos JSON e CSV da pasta <code>data</code>.</p>
+        <footer class="site-footer"><img src="{{ url_for('static', filename='images/inovatech-logo.png') }}" alt="InovaTech Cursos Profissionalizantes"><span>© 2026 InovaTech Educação Profissional. Todos os direitos reservados.</span></footer>
+  </main>
+  <div class="modal fade" id="perfil-aluno-modal" tabindex="-1" aria-labelledby="perfil-aluno-titulo" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable"><div class="modal-content">
+      <div class="modal-header"><div><h2 class="modal-title h5" id="perfil-aluno-titulo">Perfil do aluno</h2><div class="text-secondary small" id="perfil-aluno-numero"></div></div><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button></div>
+      <div class="modal-body"><dl class="row mb-4" id="perfil-aluno-dados"></dl>
+        <h3 class="h6">Cursos, turnos e valores contratados</h3><div class="table-responsive mb-4"><table class="table table-sm"><thead><tr><th>Curso</th><th>Carga horária</th><th>Turno / Horário</th><th>Valor contratado</th><th>Status</th></tr></thead><tbody id="perfil-aluno-matriculas"></tbody></table></div>
+        <div class="border-top pt-3"><label class="form-label" for="certificado-matricula">Matrícula concluída para emitir certificado</label><select class="form-select" id="certificado-matricula"></select><div class="form-text" id="certificado-ajuda">Certificados podem ser emitidos para matrículas concluídas.</div></div>
+      </div>
+      <div class="modal-footer"><button class="btn btn-outline-secondary" data-bs-dismiss="modal">Fechar</button><button class="btn btn-primary" id="emitir-certificado" type="button">Imprimir certificado</button></div>
+    </div></div>
+  </div>
+  <section id="certificado" aria-hidden="true"></section>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

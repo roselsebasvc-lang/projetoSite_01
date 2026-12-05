@@ -1,0 +1,16 @@
+{
+  "alunos": 1501,
+  "cursos": 15,
+  "turnos": [
+    "manha",
+    "tarde",
+    "noite"
+  ],
+  "vagas_por_turno": 40,
+  "status": {
+    "ativo": 976,
+    "concluido": 300,
+    "desistente": 150,
+    "cancelado": 75
+  }
+}
