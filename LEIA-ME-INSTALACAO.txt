@@ -1,0 +1,34 @@
+INOVATECH — INSTALACAO E EXECUCAO
+
+REQUISITOS
+- Windows 10 ou 11.
+- Python 3.10 ou superior (recomendado Python 3.12 ou 3.13).
+- Internet na primeira instalacao, para baixar o Flask, caso ele ainda nao esteja instalado.
+
+INICIAR
+1. Extraia a pasta Projeto_1.0 inteira para um local do computador.
+2. Abra a pasta e execute iniciar.bat.
+3. Na primeira execucao, o inicializador cria .venv e instala as dependencias.
+4. Quando aparecer a mensagem de servidor iniciado, abra http://127.0.0.1:5000.
+5. Mantenha a janela preta aberta enquanto usar o sistema. Para parar, pressione Ctrl+C.
+
+ACESSO PELO CELULAR OU TABLET
+1. Conecte o computador e o aparelho na mesma rede Wi-Fi.
+2. Execute iniciar.bat no computador.
+3. O inicializador mostra o endereco de rede, por exemplo http://192.168.0.10:5000.
+4. Abra esse endereco no navegador do celular/tablet.
+5. Se o Firewall do Windows perguntar, permita o acesso em redes privadas.
+
+ERRO DE INSTALACAO DO FLASK
+- O inicializador nao atualiza o pip sem necessidade; ele verifica primeiro se Flask ja existe.
+- Se Flask nao estiver instalado, o computador precisa conseguir acessar o indice de pacotes Python (PyPI).
+- Verifique internet, proxy e firewall e execute iniciar.bat novamente.
+- Para instalacao sem internet, coloque na pasta packages os arquivos wheel (.whl) do Flask e de TODAS as dependencias compatíveis com a versao do Python e Windows usados. O inicializador tentara instalar esses arquivos offline.
+- Nao execute app.py diretamente com outro Python: use iniciar.bat para garantir o ambiente correto.
+
+RESPONSIVIDADE
+A interface possui layout adaptável para celulares, tablets e computadores. Tabelas extensas podem ter rolagem horizontal dentro do próprio quadro para preservar todos os campos.
+
+DADOS E BACKUP
+Os cadastros ficam na pasta data (JSON/CSV). Antes de atualizar/substituir o projeto, faça uma cópia de segurança dessa pasta.
+Nao apague a pasta data ao reinstalar o sistema.
